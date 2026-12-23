@@ -1,0 +1,15 @@
+.env
+
+# Python e dados brutos pesados (>100 MB)
+.venv/
+__pycache__/
+ai-service/data/raw/
+
+# C# (.NET + banco SQLite local)
+bin/
+obj/
+*.db
+
+# Angular
+node_modules/
+dist/
