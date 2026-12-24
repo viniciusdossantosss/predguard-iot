@@ -2,6 +2,7 @@
 
 # Python e dados brutos pesados (>100 MB)
 .venv/
+.idea/
 __pycache__/
 ai-service/data/raw/
 
