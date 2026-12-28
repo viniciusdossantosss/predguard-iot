@@ -1,0 +1,40 @@
+# Liga o sistema inteiro com um comando: docker compose up -d --build
+services:
+  # 1. Site: entrega o painel e repassa /api para o C#. E a unica parte aberta para a internet
+  painel:
+    build: ./frontend-web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO:-:80}
+    volumes:
+      - certificados:/data
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # 2. C#: leituras, alarmes e decisoes. O banco fica em um volume e nao se perde ao reiniciar
+  backend:
+    build: ./backend-api
+    environment:
+      AI_SERVICE_URL: http://ia:8000
+      JANELAS_CSV: /leituras/janelas_30min.csv
+    volumes:
+      - banco:/dados
+      - ./ai-service/data:/leituras:ro
+    depends_on:
+      - ia
+    restart: unless-stopped
+
+  # 3. Python: modelo e agente. So o C# consegue chamar
+  ia:
+    build: ./ai-service
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+    restart: unless-stopped
+
+volumes:
+  banco:
+  certificados:

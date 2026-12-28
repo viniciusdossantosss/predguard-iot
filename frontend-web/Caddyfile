@@ -1,0 +1,27 @@
+# Sem DOMINIO, atende em http na porta 80. Com DOMINIO, o Caddy cria o HTTPS sozinho
+{$DOMINIO::80} {
+	encode gzip
+
+	# 1. /api vai para o C#, sem o /api no comeco: /api/painel vira /painel
+	handle_path /api/* {
+		reverse_proxy backend:8080
+	}
+
+	# 2. O resto e o painel Angular
+	handle {
+		root * /site
+		file_server
+	}
+
+	# O .js e o .css mudam de nome a cada versao, entao o navegador pode guardar os dois
+	@com_versao path *.js *.css
+	header @com_versao Cache-Control "public, max-age=31536000, immutable"
+
+	# 3. Protecoes do navegador
+	header {
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

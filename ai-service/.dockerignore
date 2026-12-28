@@ -1,0 +1,10 @@
+.venv/
+.idea/
+__pycache__/
+notebooks/
+tests/
+.pytest_cache/
+data/raw/
+.env
+Dockerfile
+.dockerignore
