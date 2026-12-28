@@ -1,0 +1,166 @@
+:host {
+  display: block;
+}
+
+/* 1. Caixa do desenho. As margens guardam lugar para os numeros em volta */
+.grafico {
+  position: relative;
+  height: 260px;
+  margin: 60px 44px 32px 32px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.grafico__area {
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+  /* No celular, arrastar para os lados le o grafico e para cima rola a pagina */
+  touch-action: pan-y;
+}
+
+/* 2. Numeros da esquerda e horas de baixo */
+.grafico__valor {
+  position: absolute;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.grafico__hora {
+  position: absolute;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* 3. Linha de alarme e marcas de hora */
+.grafico__alarme {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  padding-top: 4px;
+  border-top: 1.5px dashed var(--texto-suave);
+}
+
+.grafico__marca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--texto-suave);
+}
+
+/* Os nomes ficam acima do desenho, onde a linha do indice nunca passa */
+.grafico__nome {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.grafico__nome--esquerda {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+
+/* 4. Linha do indice. non-scaling-stroke mantem a espessura quando o desenho estica */
+.grafico__desenho {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grafico__linha {
+  fill: none;
+  stroke: var(--destaque);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.grafico__ponto {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--destaque);
+  border: 2px solid var(--superficie);
+  border-radius: 50%;
+}
+
+/* O fundo impede que a linha de alarme risque o numero */
+.grafico__ultimo {
+  position: absolute;
+  margin-left: 8px;
+  padding: 0 4px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+
+/* 5. Detalhe da leitura embaixo do mouse */
+.grafico__mira {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--texto);
+}
+
+.grafico__detalhe {
+  position: absolute;
+  bottom: 8px;
+  z-index: 1;
+  display: grid;
+  margin-left: 12px;
+  padding: 8px 12px;
+  background: var(--superficie);
+  border: 1px solid var(--texto-suave);
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.grafico__detalhe--esquerda {
+  margin-left: -12px;
+  transform: translateX(-100%);
+}
+
+.grafico__detalhe strong {
+  color: var(--texto);
+  font-size: 18px;
+}
+
+/* 6. Tabela com os mesmos numeros */
+.tabela__abrir {
+  width: fit-content;
+  padding: 10px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabela__rolagem {
+  max-height: 280px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+}

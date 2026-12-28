@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+
+.vazio {
+  margin-top: 12px;
+}
+
+/* 1. Pedido de investigacao */
+.agente__pedido {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.agente__pergunta {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.agente__campo {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--fundo);
+  border: 1px solid var(--texto-suave);
+  border-radius: 8px;
+  color: var(--texto);
+  font: inherit;
+  resize: vertical;
+}
+
+.agente__ajuda {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.agente__pedido .botao {
+  margin-top: 8px;
+}
+
+.agente__andamento {
+  color: var(--texto-suave);
+}
+
+.agente__andamento:not(:empty) {
+  margin-top: 12px;
+}
+
+.agente__erro {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--critico);
+  border-radius: 8px;
+}
+
+/* 2. Resultado */
+.agente__subtitulo {
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.agente__consultas {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-left: 24px;
+}
+
+/* pre-line mantem as quebras de linha que vem no texto do rascunho */
+.agente__rascunho {
+  margin: 8px 0;
+  padding: 12px 16px;
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* 3. Decisao */
+.agente__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.agente__decisao {
+  margin-top: 16px;
+  font-weight: 600;
+}

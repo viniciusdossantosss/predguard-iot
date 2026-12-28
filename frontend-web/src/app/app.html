@@ -1,0 +1,131 @@
+<header class="topo">
+  <div class="marca">
+    <img class="marca__simbolo" src="favicon.svg" alt="" width="40" height="40" />
+    <div>
+      <h1 class="marca__nome">PredGuard IoT</h1>
+      <p class="marca__maquina">Compressor de ar CMP-APU-01</p>
+    </div>
+  </div>
+
+  <div class="conexao">
+    <p class="conexao__texto" role="status">
+      @if (conexao() === 'conectada') {
+        <svg class="icone icone--bom" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" />
+          <path d="M4.8 8.2l2.2 2.2 4.2-4.6" />
+        </svg>
+        Servidor conectado
+      } @else if (conexao() === 'sem-conexao') {
+        <svg class="icone icone--critico" viewBox="0 0 16 16" aria-hidden="true">
+          <path class="icone__forma" d="M8 1.6 15 14H1z" />
+          <path d="M8 6v3.6M8 11.9v.1" />
+        </svg>
+        Sem conexão com o servidor
+      } @else {
+        Verificando a conexão…
+      }
+    </p>
+    @if (conexao() === 'sem-conexao') {
+      <button type="button" class="botao botao--discreto" (click)="carregar()">
+        Tentar de novo
+      </button>
+    }
+  </div>
+</header>
+
+<main class="principal" [class.principal--esperando]="ocupado() && !investigando()">
+  @if (estado(); as estado) {
+    <section class="leitura" aria-label="Leitura atual">
+      <div>
+        <p class="leitura__rotulo">Reprodução do histórico real de 2020</p>
+        @if (estado.janelaAtual; as janela) {
+          <p class="leitura__valor" role="status">
+            {{ janela.dataHora | date: 'dd/MM/yyyy' }}, das {{ janela.dataHora | date: 'HH:mm' }} às
+            {{ janela.fim | date: 'HH:mm' }}
+          </p>
+        }
+      </div>
+
+      <div class="leitura__botoes">
+        <button type="button" class="botao botao--discreto" (click)="recomecar()">Recomeçar</button>
+        <button
+          type="button"
+          class="botao"
+          [disabled]="!estado.temProximaLeitura"
+          (click)="avancar()"
+        >
+          @if (estado.temProximaLeitura) {
+            Avançar 30 minutos
+          } @else {
+            Fim do trecho
+          }
+        </button>
+      </div>
+    </section>
+
+    @if (!estado.iaDisponivel) {
+      <div class="aviso">
+        <p role="status">
+          A IA não respondeu, então o Índice de Saúde ficou sem cálculo. Os alarmes fixos continuam
+          funcionando.
+        </p>
+        <button type="button" class="botao botao--discreto" (click)="carregar()">
+          Tentar de novo
+        </button>
+      </div>
+    }
+
+    <div class="painel">
+      @if (estado.janelaAtual; as janela) {
+        <app-indice-saude class="painel__saude" [valor]="janela.indiceSaude" />
+      }
+
+      <section class="painel__sensores" aria-labelledby="titulo-sensores">
+        <h2 id="titulo-sensores" class="so-leitor">Sensores</h2>
+        @for (sensor of sensores(); track sensor.codigo) {
+          <app-cartao-sensor [sensor]="sensor" />
+        }
+      </section>
+
+      <app-grafico-saude
+        class="painel__grafico"
+        [historico]="estado.historico"
+        [alarmes]="estado.alarmes"
+        [inicio]="estado.inicioDaReproducao"
+        [fim]="estado.fimDaReproducao"
+        [falhaRegistradaEm]="estado.falhaRegistradaEm"
+      />
+
+      <app-lista-alarmes
+        class="painel__alarmes"
+        [alarmes]="estado.alarmes"
+        [agora]="estado.janelaAtual?.fim"
+        (reconhecer)="reconhecer($event)"
+      />
+
+      <app-caixa-agente
+        class="painel__agente"
+        [alarme]="estado.alarmeParaInvestigar"
+        [investigacao]="estado.investigacao"
+        [investigando]="investigando()"
+        [erro]="erroDoAgente()"
+        (investigar)="investigar($event.alarmeId, $event.observacao)"
+        (decidir)="decidir($event.investigacaoId, $event.aprovada)"
+      />
+    </div>
+  } @else if (conexao() === 'sem-conexao') {
+    <p class="principal__vazio">
+      O painel não conseguiu falar com o servidor. Espere um pouco e clique em “Tentar de novo”.
+    </p>
+  } @else {
+    <p class="principal__vazio">Carregando as leituras…</p>
+  }
+</main>
+
+<footer class="rodape">
+  <p>O sistema avisa que algo mudou. Quem investiga e decide é uma pessoa.</p>
+  <p>
+    Dados: MetroPT-3 (Davari et al., 2021), licença CC BY 4.0.
+    <a href="https://doi.org/10.24432/C5VW3R">Ver a fonte dos dados</a>
+  </p>
+</footer>

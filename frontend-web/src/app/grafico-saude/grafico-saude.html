@@ -1,0 +1,103 @@
+<section class="cartao" aria-labelledby="titulo-grafico">
+  <h2 id="titulo-grafico" class="cartao__titulo">Índice de Saúde ao longo do tempo</h2>
+
+  <!-- O desenho e para os olhos. O leitor de tela usa a tabela que vem depois -->
+  <div class="grafico" aria-hidden="true">
+    <span class="grafico__valor" style="top: 0">100</span>
+    <span class="grafico__valor" style="top: 50%">50</span>
+    <span class="grafico__valor" style="top: 100%">0</span>
+
+    <div
+      class="grafico__area"
+      (pointermove)="escolher($event)"
+      (pointerdown)="escolher($event)"
+      (pointerleave)="escolhido.set(null)"
+    >
+      <div class="grafico__alarme">Linha de alarme</div>
+
+      @if (alarmeDaIa(); as marca) {
+        <div class="grafico__marca" [style.left.%]="marca.x">
+          <span class="grafico__nome grafico__nome--esquerda">
+            Alarme da IA<br />{{ marca.texto | date: 'HH:mm' }}
+          </span>
+        </div>
+      }
+      @if (falha(); as marca) {
+        <div class="grafico__marca" [style.left.%]="marca.x">
+          <span class="grafico__nome">
+            Falha registrada<br />{{ marca.texto | date: 'HH:mm' }}
+          </span>
+        </div>
+      }
+
+      <svg class="grafico__desenho" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="grafico__linha" [attr.d]="linha()" />
+      </svg>
+
+      @if (ultimo(); as ponto) {
+        <span class="grafico__ponto" [style.left.%]="ponto.x" [style.top.%]="ponto.y"></span>
+        <span class="grafico__ultimo" [style.left.%]="ponto.x" [style.top.%]="ponto.y">
+          {{ ponto.janela.indiceSaude | number: '1.1-1' }}
+        </span>
+      }
+
+      @if (escolhido(); as ponto) {
+        <div class="grafico__mira" [style.left.%]="ponto.x"></div>
+        <span class="grafico__ponto" [style.left.%]="ponto.x" [style.top.%]="ponto.y"></span>
+        <div
+          class="grafico__detalhe"
+          [class.grafico__detalhe--esquerda]="ponto.x > 50"
+          [style.left.%]="ponto.x"
+        >
+          <strong>{{ ponto.janela.indiceSaude | number: '1.1-1' }}</strong>
+          <span>
+            {{ ponto.janela.dataHora | date: 'dd/MM, HH:mm' }} às
+            {{ ponto.janela.fim | date: 'HH:mm' }}
+          </span>
+          <span>Linha de alarme: 50</span>
+        </div>
+      }
+    </div>
+
+    @for (hora of horas(); track hora.x) {
+      <span class="grafico__hora" [style.left.%]="hora.x">{{ hora.texto }}</span>
+    }
+  </div>
+
+  <details class="tabela">
+    <summary class="tabela__abrir">Ver os números em tabela</summary>
+    <div class="tabela__rolagem" role="region" aria-label="Tabela do Índice de Saúde" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Leitura</th>
+            <th scope="col">Índice de Saúde</th>
+            <th scope="col">Linha de alarme</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (janela of historico(); track janela.id) {
+            <tr>
+              <td>
+                {{ janela.dataHora | date: 'dd/MM, HH:mm' }} às {{ janela.fim | date: 'HH:mm' }}
+              </td>
+              @if (janela.indiceSaude === null) {
+                <td>Sem cálculo</td>
+                <td></td>
+              } @else {
+                <td>{{ janela.indiceSaude | number: '1.1-1' }}</td>
+                <td>
+                  @if (janela.indiceSaude < 50) {
+                    Abaixo de 50
+                  } @else {
+                    50 ou mais
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>

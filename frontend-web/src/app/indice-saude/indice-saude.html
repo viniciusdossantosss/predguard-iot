@@ -1,0 +1,42 @@
+<section
+  class="cartao saude"
+  [class.saude--abaixo]="abaixoDaLinha()"
+  aria-labelledby="titulo-saude"
+>
+  <h2 id="titulo-saude" class="cartao__titulo">Índice de Saúde</h2>
+
+  @if (valor() !== null) {
+    <p class="saude__numero">{{ valor() | number: '1.1-1' }}</p>
+  }
+
+  <p class="saude__situacao" role="status">
+    @if (valor() === null) {
+      <span class="vazio">Ainda sem cálculo</span>
+    } @else if (abaixoDaLinha()) {
+      <svg class="icone icone--critico" viewBox="0 0 16 16" aria-hidden="true">
+        <path class="icone__forma" d="M8 1.6 15 14H1z" />
+        <path d="M8 6v3.6M8 11.9v.1" />
+      </svg>
+      Abaixo da linha de alarme
+    } @else {
+      <svg class="icone icone--bom" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="7" />
+        <path d="M4.8 8.2l2.2 2.2 4.2-4.6" />
+      </svg>
+      Acima da linha de alarme
+    }
+  </p>
+
+  <!-- O medidor repete o numero em forma de barra, por isso o leitor de tela pula esta parte -->
+  <div class="medidor" aria-hidden="true">
+    <div class="medidor__trilho">
+      <div class="medidor__preenchido" [style.width.%]="valor()"></div>
+    </div>
+    <div class="medidor__linha"></div>
+    <div class="medidor__escala">
+      <span>0</span>
+      <span>50: linha de alarme</span>
+      <span>100</span>
+    </div>
+  </div>
+</section>

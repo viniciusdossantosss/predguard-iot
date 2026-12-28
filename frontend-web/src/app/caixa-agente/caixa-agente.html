@@ -1,0 +1,88 @@
+<section class="cartao" aria-labelledby="titulo-agente">
+  <h2 id="titulo-agente" class="cartao__titulo">Agente de manutenção</h2>
+
+  @if (alarme() === null && investigacao() === null) {
+    <p class="vazio">
+      Quando um alarme tocar, o agente pode investigar e escrever um rascunho de ordem de serviço.
+    </p>
+  }
+
+  <!-- 1. Pedir a investigacao do alarme mais novo -->
+  @if (alarme(); as alarme) {
+    <form class="agente__pedido" (submit)="enviar($event, alarme.id, campo.value)">
+      <p>
+        Alarme de {{ alarme.inicio | date: "dd/MM 'às' HH:mm" }}: <strong>{{ alarme.tipo }}</strong>
+      </p>
+      <label class="agente__pergunta" for="observacao">
+        O que você viu ou ouviu na máquina? (opcional)
+      </label>
+      <textarea
+        #campo
+        id="observacao"
+        class="agente__campo"
+        rows="2"
+        maxlength="500"
+        aria-describedby="ajuda-observacao"
+      ></textarea>
+      <p id="ajuda-observacao" class="agente__ajuda">
+        Não escreva dados pessoais. O texto pode ser enviado ao Google Gemini.
+      </p>
+      <button type="submit" class="botao" [attr.aria-disabled]="investigando()">
+        Pedir investigação
+      </button>
+    </form>
+  }
+
+  <p class="agente__andamento" role="status">
+    @if (investigando()) {
+      O agente está investigando. Pode levar até 1 minuto…
+    }
+  </p>
+  @if (erro() !== '') {
+    <p class="agente__erro" role="alert">{{ erro() }}</p>
+  }
+
+  <!-- 2. Mostrar o que ele consultou e o rascunho -->
+  @if (investigacao(); as investigacao) {
+    <h3 class="agente__subtitulo">O que o agente consultou</h3>
+    <ol class="agente__consultas">
+      @for (consulta of investigacao.consultas; track $index) {
+        <li>{{ consulta }}</li>
+      }
+    </ol>
+
+    <h3 class="agente__subtitulo">Rascunho da ordem de serviço</h3>
+    <p class="agente__ajuda">
+      @if (investigacao.origem === 'gemini') {
+        Escrito pela IA (Google Gemini).
+      } @else {
+        Resposta reserva: o Gemini não estava disponível, então o sistema seguiu um roteiro fixo.
+      }
+    </p>
+    <p class="agente__rascunho">{{ investigacao.ordemDeServico }}</p>
+    @for (aviso of investigacao.avisos; track $index) {
+      <p class="agente__ajuda">{{ aviso }}</p>
+    }
+
+    <!-- 3. Uma pessoa decide -->
+    @if (investigacao.decisao === 'pendente') {
+      <div class="agente__botoes">
+        <button type="button" class="botao" (click)="responder(investigacao.id, true)">
+          Aprovar
+        </button>
+        <button
+          type="button"
+          class="botao botao--discreto"
+          (click)="responder(investigacao.id, false)"
+        >
+          Recusar
+        </button>
+      </div>
+    } @else {
+      <p class="agente__decisao" role="status">
+        Ordem de serviço {{ investigacao.decisao }} por uma pessoa em
+        {{ investigacao.decididaEm | date: "dd/MM 'às' HH:mm" }}.
+      </p>
+    }
+  }
+</section>

@@ -1,0 +1,212 @@
+/* O CSS comeca pelo celular. As regras com min-width ajustam para telas maiores. */
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* 1. Topo */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca__simbolo {
+  display: block;
+}
+
+.marca__nome {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marca__maquina {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.conexao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.conexao__texto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* 2. Leitura atual e botao de avancar */
+.leitura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 0;
+}
+
+.leitura__rotulo {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.leitura__valor {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.leitura__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* A altura minima evita que o rodape pule quando as leituras chegam */
+.principal {
+  min-height: 100vh;
+  transition: opacity 0.2s;
+}
+
+/* Se a resposta demorar mais de 0,3 segundo, a tela fica apagada ate ela chegar */
+.principal--esperando {
+  opacity: 0.5;
+  transition-delay: 0.3s;
+}
+
+/* Sem animacoes, o atraso acima nao existe e a tela piscaria a cada clique */
+@media (prefers-reduced-motion: reduce) {
+  .principal--esperando {
+    opacity: 1;
+  }
+}
+
+.principal__vazio {
+  padding: 48px 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+  padding: 12px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--critico);
+  border-radius: var(--raio);
+}
+
+/* 3. Painel: no celular, uma coluna com os sensores de dois em dois */
+.painel {
+  display: grid;
+  gap: 16px;
+}
+
+.painel__sensores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 4. Rodape */
+.rodape {
+  display: grid;
+  gap: 4px;
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.rodape a {
+  color: inherit;
+}
+
+/* 5. Tablet: os quatro sensores em uma linha */
+@media (min-width: 720px) {
+  .painel__sensores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 6. Computador: 12 colunas */
+@media (min-width: 1024px) {
+  :host {
+    padding: 24px 32px;
+  }
+
+  .painel {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .painel__saude {
+    grid-column: span 5;
+  }
+
+  .painel__sensores {
+    grid-column: span 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .painel__grafico {
+    grid-column: span 12;
+  }
+
+  .painel__alarmes {
+    grid-column: span 6;
+    align-self: start;
+  }
+
+  .painel__agente {
+    grid-column: span 6;
+  }
+}
+
+/* 7. Entrada suave: cada parte aparece um pouco depois da anterior */
+.painel > * {
+  animation: aparecer 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.painel__sensores {
+  animation-delay: 0.06s;
+}
+
+.painel__grafico {
+  animation-delay: 0.12s;
+}
+
+.painel__alarmes {
+  animation-delay: 0.18s;
+}
+
+.painel__agente {
+  animation-delay: 0.24s;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

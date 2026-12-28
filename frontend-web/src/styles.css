@@ -1,0 +1,161 @@
+/* Estilos usados em todas as partes do painel. O que e de um componente so fica no CSS dele. */
+
+/* 1. Cores. Em light-dark(), a primeira vale no tema claro e a segunda no tema escuro */
+:root {
+  color-scheme: light dark;
+
+  --fundo: light-dark(#f9f9f9, #0b0b0b);
+  --superficie: light-dark(#ffffff, #191919);
+  --texto: light-dark(#191919, #efefef);
+  --texto-suave: light-dark(#666666, #9c9c9c);
+  --linha: light-dark(#e7e7e7, #303030);
+  --borda: light-dark(rgb(11 11 11 / 10%), rgb(255 255 255 / 10%));
+
+  /* Azul: medidor, grafico e botoes */
+  --destaque: light-dark(#257de0, #338ced);
+  --destaque-trilho: light-dark(#cce3fd, #0e3d7e);
+  --botao: light-dark(#2370cd, #338ced);
+  --botao-sobre: light-dark(#1b64be, #519ced);
+  --botao-texto: light-dark(#ffffff, #0b0b0b);
+  --foco: light-dark(#2370cd, #6aabf1);
+
+  /* Verde e vermelho: so dizem se algo esta bem ou mal, sempre com icone e texto */
+  --bom: #0aac23;
+  --critico: #dc3c3d;
+  --critico-trilho: light-dark(#f7d5d5, #4a1c1d);
+
+  /* 2. Medidas e movimento */
+  --raio: 12px;
+  --movimento: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3. Base da pagina */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* 4. Cartao: a caixa branca que envolve cada parte */
+.cartao {
+  height: 100%;
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.cartao__titulo {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 5. Botoes */
+.botao {
+  min-height: 44px;
+  padding: 8px 20px;
+  background: var(--botao);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--botao-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--movimento),
+    border-color var(--movimento);
+}
+
+.botao:hover {
+  background: var(--botao-sobre);
+}
+
+.botao--discreto {
+  background: transparent;
+  border-color: var(--texto-suave);
+  color: var(--texto);
+}
+
+.botao--discreto:hover {
+  background: var(--linha);
+}
+
+.botao:disabled {
+  background: var(--linha);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+/* 6. Icones de situacao */
+.icone {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icone--bom circle {
+  fill: var(--bom);
+  stroke: none;
+}
+
+.icone--critico .icone__forma {
+  fill: var(--critico);
+  stroke: var(--critico);
+}
+
+/* 7. Aviso de que ainda nao ha dados */
+.vazio {
+  color: var(--texto-suave);
+}
+
+/* 8. Texto que so o leitor de tela le */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 9. Quem pediu menos movimento no computador nao ve animacoes */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

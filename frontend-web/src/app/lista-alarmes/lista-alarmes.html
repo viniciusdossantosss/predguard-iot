@@ -1,0 +1,53 @@
+<section class="cartao" aria-labelledby="titulo-alarmes">
+  <h2 id="titulo-alarmes" class="cartao__titulo">Alarmes</h2>
+
+  @if (alarmes().length === 0) {
+    <p class="vazio">Nenhum alarme registrado.</p>
+  } @else {
+    <ul class="alarmes">
+      @for (alarme of alarmes(); track alarme.id) {
+        <li class="alarme">
+          @if (alarme.reconhecido) {
+            <svg class="icone icone--bom" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" />
+              <path d="M4.8 8.2l2.2 2.2 4.2-4.6" />
+            </svg>
+          } @else {
+            <svg class="icone icone--critico" viewBox="0 0 16 16" aria-hidden="true">
+              <path class="icone__forma" d="M8 1.6 15 14H1z" />
+              <path d="M8 6v3.6M8 11.9v.1" />
+            </svg>
+          }
+
+          <div class="alarme__texto">
+            <h3 class="alarme__tipo">{{ alarme.tipo }}</h3>
+            <p>{{ alarme.mensagem }}</p>
+            <p class="alarme__hora">
+              Tocou em {{ alarme.inicio | date: "dd/MM 'às' HH:mm" }}.
+              @if (alarme.fim === agora()) {
+                Ainda está ativo.
+              } @else {
+                Já parou.
+              }
+            </p>
+          </div>
+
+          @if (alarme.reconhecido) {
+            <p class="alarme__hora">
+              Reconhecido em {{ alarme.reconhecidoEm | date: "dd/MM 'às' HH:mm" }}
+            </p>
+          } @else {
+            <button
+              type="button"
+              class="botao botao--discreto"
+              [attr.aria-label]="'Reconhecer alarme: ' + alarme.tipo"
+              (click)="reconhecer.emit(alarme.id)"
+            >
+              Reconhecer
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

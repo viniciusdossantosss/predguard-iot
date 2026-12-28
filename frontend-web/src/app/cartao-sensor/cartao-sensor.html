@@ -1,0 +1,14 @@
+<article class="cartao sensor">
+  <h3 class="sensor__nome">{{ sensor().nome }}</h3>
+
+  <p class="sensor__valor">
+    {{ sensor().valor | number: sensor().casasDecimais }}
+    <span class="sensor__unidade">{{ sensor().unidade }}</span>
+  </p>
+
+  <p class="sensor__detalhe">
+    Normal em fevereiro:
+    {{ sensor().normal | number: sensor().casasDecimais }}&nbsp;{{ sensor().unidade }}
+  </p>
+  <p class="sensor__detalhe">{{ sensor().codigo }}</p>
+</article>

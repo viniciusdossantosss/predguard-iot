@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.vazio {
+  margin-top: 12px;
+}
+
+.alarmes {
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.alarme {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 16px 0;
+}
+
+.alarme + .alarme {
+  border-top: 1px solid var(--linha);
+}
+
+.alarme .icone {
+  margin-top: 2px;
+}
+
+.alarme__tipo {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.alarme__hora {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* No celular, o botao fica embaixo do texto */
+.alarme > .botao,
+.alarme > .alarme__hora {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (min-width: 560px) {
+  .alarme {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .alarme > .botao,
+  .alarme > .alarme__hora {
+    grid-column: 3;
+    align-self: center;
+  }
+}

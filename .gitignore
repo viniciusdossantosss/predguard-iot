@@ -16,6 +16,7 @@ obj/
 # Angular
 node_modules/
 dist/
+.angular/
 
 # Testes
 .pytest_cache/

@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.sensor {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.sensor__nome {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sensor__valor {
+  margin: 4px 0 12px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.sensor__unidade {
+  color: var(--texto-suave);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.sensor__detalhe {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+/* Empurra os detalhes para o pe do cartao, alinhados entre os quatro */
+.sensor__valor + .sensor__detalhe {
+  margin-top: auto;
+}

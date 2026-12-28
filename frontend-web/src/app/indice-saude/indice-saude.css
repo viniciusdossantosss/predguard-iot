@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.saude {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  transition: border-color var(--movimento);
+}
+
+/* Abaixo de 50, a borda e o medidor ficam vermelhos */
+.saude--abaixo {
+  border-color: var(--critico);
+}
+
+.saude__numero {
+  margin: 8px 0 12px;
+  font-size: clamp(72px, 20vw, 96px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.saude__situacao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Medidor: a barra vai de 0 a 100, com um risco na linha de alarme */
+.medidor {
+  position: relative;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.medidor__trilho {
+  height: 12px;
+  overflow: hidden;
+  background: var(--destaque-trilho);
+  border-radius: 6px;
+}
+
+.medidor__preenchido {
+  width: 0;
+  height: 100%;
+  background: var(--destaque);
+  border-radius: 6px;
+  transition:
+    width var(--movimento),
+    background-color var(--movimento);
+}
+
+.saude--abaixo .medidor__trilho {
+  background: var(--critico-trilho);
+}
+
+.saude--abaixo .medidor__preenchido {
+  background: var(--critico);
+}
+
+.medidor__linha {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  margin-left: -1px;
+  background: var(--texto);
+}
+
+.medidor__escala {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+/* Mesma largura nos tres textos, para o do meio ficar embaixo do risco */
+.medidor__escala span {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.medidor__escala span:first-child {
+  text-align: left;
+}
+
+.medidor__escala span:last-child {
+  text-align: right;
+}
