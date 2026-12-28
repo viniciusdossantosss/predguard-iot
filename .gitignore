@@ -10,6 +10,8 @@ ai-service/data/raw/
 bin/
 obj/
 *.db
+*.db-shm
+*.db-wal
 
 # Angular
 node_modules/
