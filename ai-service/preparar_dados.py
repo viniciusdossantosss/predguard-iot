@@ -56,7 +56,7 @@ leituras_da_janela = dados.resample("30min", on="timestamp")
 # Sensores do modelo: media da janela
 janelas = leituras_da_janela[sensores_modelo].mean()
 
-# Sensores do painel e dos alarmes separados
+# Fora do modelo: o LPS tem um alarme proprio, e os outros dois ficam para consulta
 janelas["DV_pressure"] = leituras_da_janela["DV_pressure"].mean()
 janelas["TP2_maximo"] = leituras_da_janela["TP2"].max()
 janelas["LPS"] = leituras_da_janela["LPS"].max()
