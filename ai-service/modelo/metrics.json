@@ -1,0 +1,19 @@
+{
+  "sensores": [
+    "DV_eletric",
+    "Reservoirs",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "linha_alarme": -0.7,
+  "nota_tipica": -0.4021,
+  "janelas_de_treino": 2272,
+  "janelas_de_teste": 4728,
+  "horas_ate_avisar": {
+    "falha_2": 1.0,
+    "falha_3": 1.0,
+    "falha_4": 0.5
+  },
+  "alarmes_fora_das_falhas": 13,
+  "alarmes_fora_por_semana": 0.92
+}
