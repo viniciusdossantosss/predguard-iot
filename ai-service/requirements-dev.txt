@@ -1,0 +1,5 @@
+# Tudo da API, mais o que so e usado no computador: notebooks e testes
+-r requirements.txt
+matplotlib==3.11.2
+ipykernel==7.4.0
+pytest==9.2.0
