@@ -23,9 +23,9 @@
 .agente__campo {
   width: 100%;
   padding: 8px 12px;
-  background: var(--fundo);
+  background: var(--papel);
   border: 1px solid var(--texto-suave);
-  border-radius: 8px;
+  border-radius: var(--raio);
   color: var(--texto);
   font: inherit;
   resize: vertical;
@@ -33,7 +33,7 @@
 
 .agente__ajuda {
   color: var(--texto-suave);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .agente__pedido .botao {
@@ -52,13 +52,13 @@
   margin-top: 12px;
   padding: 12px 16px;
   border: 1px solid var(--critico);
-  border-radius: 8px;
+  border-radius: var(--raio);
 }
 
 /* 2. Resultado */
 .agente__subtitulo {
-  margin-top: 20px;
-  font-size: 14px;
+  margin-top: 24px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -69,13 +69,14 @@
   padding-left: 24px;
 }
 
-/* pre-line mantem as quebras de linha que vem no texto do rascunho */
+/* O rascunho parece uma folha de ordem de servico, com a faixa escura no alto.
+   pre-line mantem as quebras de linha que vem no texto */
 .agente__rascunho {
-  margin: 8px 0;
-  padding: 12px 16px;
-  background: var(--fundo);
+  margin: 12px 0;
+  padding: 16px 20px 20px;
+  background: var(--papel);
   border: 1px solid var(--linha);
-  border-radius: 8px;
+  border-top: 6px solid var(--texto);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }

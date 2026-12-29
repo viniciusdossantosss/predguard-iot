@@ -31,11 +31,22 @@
       }
 
       <svg class="grafico__desenho" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cor-do-indice" gradientUnits="userSpaceOnUse" x2="0" y2="100">
+            <stop class="grafico__cor" offset="50%" />
+            <stop class="grafico__cor--abaixo" offset="50%" />
+          </linearGradient>
+        </defs>
         <path class="grafico__linha" [attr.d]="linha()" />
       </svg>
 
       @if (ultimo(); as ponto) {
-        <span class="grafico__ponto" [style.left.%]="ponto.x" [style.top.%]="ponto.y"></span>
+        <span
+          class="grafico__ponto"
+          [class.grafico__ponto--abaixo]="ponto.y > 50"
+          [style.left.%]="ponto.x"
+          [style.top.%]="ponto.y"
+        ></span>
         <span class="grafico__ultimo" [style.left.%]="ponto.x" [style.top.%]="ponto.y">
           {{ ponto.janela.indiceSaude | number: '1.1-1' }}
         </span>
@@ -43,7 +54,12 @@
 
       @if (escolhido(); as ponto) {
         <div class="grafico__mira" [style.left.%]="ponto.x"></div>
-        <span class="grafico__ponto" [style.left.%]="ponto.x" [style.top.%]="ponto.y"></span>
+        <span
+          class="grafico__ponto"
+          [class.grafico__ponto--abaixo]="ponto.y > 50"
+          [style.left.%]="ponto.x"
+          [style.top.%]="ponto.y"
+        ></span>
         <div
           class="grafico__detalhe"
           [class.grafico__detalhe--esquerda]="ponto.x > 50"

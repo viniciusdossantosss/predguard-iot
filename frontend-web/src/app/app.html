@@ -76,9 +76,20 @@
     }
 
     <div class="painel">
-      @if (estado.janelaAtual; as janela) {
-        <app-indice-saude class="painel__saude" [valor]="janela.indiceSaude" />
-      }
+      <!-- O numero de agora e o caminho ate ele ficam no mesmo instrumento -->
+      <div class="instrumento">
+        @if (estado.janelaAtual; as janela) {
+          <app-indice-saude [valor]="janela.indiceSaude" />
+        }
+
+        <app-grafico-saude
+          [historico]="estado.historico"
+          [alarmes]="estado.alarmes"
+          [inicio]="estado.inicioDaReproducao"
+          [fim]="estado.fimDaReproducao"
+          [falhaRegistradaEm]="estado.falhaRegistradaEm"
+        />
+      </div>
 
       <section class="painel__sensores" aria-labelledby="titulo-sensores">
         <h2 id="titulo-sensores" class="so-leitor">Sensores</h2>
@@ -86,15 +97,6 @@
           <app-cartao-sensor [sensor]="sensor" />
         }
       </section>
-
-      <app-grafico-saude
-        class="painel__grafico"
-        [historico]="estado.historico"
-        [alarmes]="estado.alarmes"
-        [inicio]="estado.inicioDaReproducao"
-        [fim]="estado.fimDaReproducao"
-        [falhaRegistradaEm]="estado.falhaRegistradaEm"
-      />
 
       <app-lista-alarmes
         class="painel__alarmes"

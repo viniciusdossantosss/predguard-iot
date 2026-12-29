@@ -28,16 +28,16 @@
 }
 
 .alarme__tipo {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .alarme__hora {
   color: var(--texto-suave);
-  font-size: 14px;
+  font-size: 15px;
 }
 
-/* No celular, o botao fica embaixo do texto */
+/* O horario do reconhecimento fica embaixo do texto. No celular, o botao tambem */
 .alarme > .botao,
 .alarme > .alarme__hora {
   grid-column: 2;
@@ -49,8 +49,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
-  .alarme > .botao,
-  .alarme > .alarme__hora {
+  .alarme > .botao {
     grid-column: 3;
     align-self: center;
   }

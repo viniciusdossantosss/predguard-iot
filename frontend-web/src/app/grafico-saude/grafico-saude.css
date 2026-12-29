@@ -2,13 +2,20 @@
   display: block;
 }
 
+/* O grafico fica dentro do instrumento, ao lado do indice */
+.cartao {
+  background: none;
+  border: 0;
+}
+
 /* 1. Caixa do desenho. As margens guardam lugar para os numeros em volta */
 .grafico {
   position: relative;
-  height: 260px;
+  --altura: 280px;
+  height: var(--altura);
   margin: 60px 44px 32px 32px;
   color: var(--texto-suave);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -19,6 +26,14 @@
   border-bottom: 1px solid var(--linha);
   /* No celular, arrastar para os lados le o grafico e para cima rola a pagina */
   touch-action: pan-y;
+}
+
+/* Metade de baixo listrada: e a zona de alarme, de 0 a 50 */
+.grafico__area::before {
+  position: absolute;
+  inset: 50% 0 0;
+  background: repeating-linear-gradient(-45deg, rgb(255 111 87 / 13%) 0 2px, transparent 2px 9px);
+  content: '';
 }
 
 /* 2. Numeros da esquerda e horas de baixo */
@@ -33,6 +48,18 @@
   top: calc(100% + 8px);
   transform: translateX(-50%);
   white-space: nowrap;
+}
+
+/* Risco fino que sobe de cada hora ate o alto do desenho */
+.grafico__hora::before {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  height: var(--altura);
+  border-left: 1px solid var(--linha);
+  content: '';
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 /* 3. Linha de alarme e marcas de hora */
@@ -78,11 +105,20 @@
 
 .grafico__linha {
   fill: none;
-  stroke: var(--destaque);
-  stroke-width: 2px;
+  stroke: url('#cor-do-indice');
+  stroke-width: 3px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
+}
+
+/* A linha muda de cor ao passar de 50 para baixo */
+.grafico__cor {
+  stop-color: var(--destaque);
+}
+
+.grafico__cor--abaixo {
+  stop-color: var(--critico);
 }
 
 .grafico__ponto {
@@ -91,8 +127,12 @@
   height: 12px;
   margin: -6px 0 0 -6px;
   background: var(--destaque);
-  border: 2px solid var(--superficie);
+  border: 2px solid #15191b;
   border-radius: 50%;
+}
+
+.grafico__ponto--abaixo {
+  background: var(--critico);
 }
 
 /* O fundo impede que a linha de alarme risque o numero */
@@ -100,9 +140,12 @@
   position: absolute;
   margin-left: 8px;
   padding: 0 4px;
-  background: var(--superficie);
+  background: #15191b;
   color: var(--texto);
+  font-family: var(--letra-numero);
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.2;
   transform: translateY(-50%);
 }
 
@@ -123,7 +166,7 @@
   padding: 8px 12px;
   background: var(--superficie);
   border: 1px solid var(--texto-suave);
-  border-radius: 8px;
+  border-radius: var(--raio);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -135,7 +178,9 @@
 
 .grafico__detalhe strong {
   color: var(--texto);
-  font-size: 18px;
+  font-family: var(--letra-numero);
+  font-size: 26px;
+  line-height: 1.1;
 }
 
 /* 6. Tabela com os mesmos numeros */

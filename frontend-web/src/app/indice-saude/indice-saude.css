@@ -5,57 +5,59 @@
 .saude {
   display: flex;
   flex-direction: column;
-  min-height: 250px;
-  transition: border-color var(--movimento);
-}
-
-/* Abaixo de 50, a borda e o medidor ficam vermelhos */
-.saude--abaixo {
-  border-color: var(--critico);
+  background: none;
+  border: 0;
 }
 
 .saude__numero {
-  margin: 8px 0 12px;
-  font-size: clamp(72px, 20vw, 96px);
+  margin: 4px 0 28px -4px;
+  font-family: var(--letra-numero);
+  font-size: clamp(128px, 38vw, 184px);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  transition: color var(--movimento);
+}
+
+/* Abaixo de 50, o numero e o medidor mudam de cor. O icone e o texto dizem o mesmo */
+.saude--abaixo .saude__numero {
+  color: var(--critico);
 }
 
 .saude__situacao {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  font-size: 18px;
   font-weight: 600;
 }
 
-/* Medidor: a barra vai de 0 a 100, com um risco na linha de alarme */
+.saude__explicacao {
+  margin-top: 8px;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+/* Medidor: 20 segmentos de 5 pontos cada, com um risco na linha de alarme */
 .medidor {
   position: relative;
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 32px;
 }
 
 .medidor__trilho {
-  height: 12px;
-  overflow: hidden;
-  background: var(--destaque-trilho);
-  border-radius: 6px;
+  height: 24px;
+  background: var(--linha);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent 0 5%);
 }
 
 .medidor__preenchido {
   width: 0;
   height: 100%;
   background: var(--destaque);
-  border-radius: 6px;
   transition:
     width var(--movimento),
     background-color var(--movimento);
-}
-
-.saude--abaixo .medidor__trilho {
-  background: var(--critico-trilho);
 }
 
 .saude--abaixo .medidor__preenchido {
@@ -64,20 +66,20 @@
 
 .medidor__linha {
   position: absolute;
-  top: 19px;
+  top: 24px;
   left: 50%;
   width: 2px;
-  height: 22px;
-  margin-left: -1px;
+  height: 40px;
+  margin-left: -2px;
   background: var(--texto);
 }
 
 .medidor__escala {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 12px;
   color: var(--texto-suave);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Mesma largura nos tres textos, para o do meio ficar embaixo do risco */

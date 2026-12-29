@@ -1,7 +1,7 @@
 /* O CSS comeca pelo celular. As regras com min-width ajustam para telas maiores. */
 :host {
   display: block;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 16px;
 }
@@ -28,9 +28,10 @@
 }
 
 .marca__nome {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--letra-numero);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .marca__maquina {
@@ -68,8 +69,10 @@
 }
 
 .leitura__valor {
-  font-size: 20px;
+  font-family: var(--letra-numero);
+  font-size: 30px;
   font-weight: 600;
+  line-height: 1.15;
 }
 
 .leitura__botoes {
@@ -122,10 +125,25 @@
   gap: 16px;
 }
 
+/* O instrumento e escuro nos dois temas, como a tela de uma sala de controle */
+.instrumento {
+  display: grid;
+  overflow: hidden;
+  background: #15191b;
+  border-radius: var(--raio);
+  color: var(--texto);
+  color-scheme: dark;
+}
+
+/* Uma faixa so: o fundo aparece nos vaos de 1 pixel e vira a linha que separa os sensores */
 .painel__sensores {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
 }
 
 /* 4. Rodape */
@@ -150,36 +168,27 @@
   }
 }
 
-/* 6. Computador: 12 colunas */
+/* 6. Computador: indice ao lado do grafico, alarmes ao lado do agente */
 @media (min-width: 1024px) {
   :host {
     padding: 24px 32px;
   }
 
+  .instrumento {
+    grid-template-columns: 5fr 11fr;
+  }
+
   .painel {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: 5fr 7fr;
   }
 
-  .painel__saude {
-    grid-column: span 5;
-  }
-
+  .instrumento,
   .painel__sensores {
-    grid-column: span 7;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .painel__grafico {
-    grid-column: span 12;
+    grid-column: 1 / -1;
   }
 
   .painel__alarmes {
-    grid-column: span 6;
     align-self: start;
-  }
-
-  .painel__agente {
-    grid-column: span 6;
   }
 }
 
@@ -189,15 +198,11 @@
 }
 
 .painel__sensores {
-  animation-delay: 0.06s;
-}
-
-.painel__grafico {
-  animation-delay: 0.12s;
+  animation-delay: 0.08s;
 }
 
 .painel__alarmes {
-  animation-delay: 0.18s;
+  animation-delay: 0.16s;
 }
 
 .painel__agente {

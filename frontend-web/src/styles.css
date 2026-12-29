@@ -1,31 +1,52 @@
 /* Estilos usados em todas as partes do painel. O que e de um componente so fica no CSS dele. */
 
-/* 1. Cores. Em light-dark(), a primeira vale no tema claro e a segunda no tema escuro */
+/* 1. Letras. Barlow vem das placas de estrada: facil de ler de longe. Ficam no nosso servidor */
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fontes/barlow-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fontes/barlow-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fontes/barlow-condensed-600.woff2') format('woff2');
+}
+
+/* 2. Cores. Em light-dark(), a primeira vale no tema claro e a segunda no tema escuro */
 :root {
   color-scheme: light dark;
 
-  --fundo: light-dark(#f9f9f9, #0b0b0b);
-  --superficie: light-dark(#ffffff, #191919);
-  --texto: light-dark(#191919, #efefef);
-  --texto-suave: light-dark(#666666, #9c9c9c);
-  --linha: light-dark(#e7e7e7, #303030);
-  --borda: light-dark(rgb(11 11 11 / 10%), rgb(255 255 255 / 10%));
+  --fundo: light-dark(#dce1e0, #0f1214);
+  --superficie: light-dark(#f5f6f5, #1a1f22);
+  --papel: light-dark(#ffffff, #101416);
+  --texto: light-dark(#15191b, #eef0ef);
+  --texto-suave: light-dark(#4b5559, #a3adb0);
+  --linha: light-dark(#c2cac9, #343d41);
 
-  /* Azul: medidor, grafico e botoes */
-  --destaque: light-dark(#257de0, #338ced);
-  --destaque-trilho: light-dark(#cce3fd, #0e3d7e);
-  --botao: light-dark(#2370cd, #338ced);
-  --botao-sobre: light-dark(#1b64be, #519ced);
-  --botao-texto: light-dark(#ffffff, #0b0b0b);
-  --foco: light-dark(#2370cd, #6aabf1);
+  /* Ambar: linha do indice, medidor e botoes */
+  --destaque: #f5b324;
+  --destaque-sobre: #ffca57;
+  --destaque-texto: #15191b;
+  --foco: light-dark(#15191b, #f5b324);
 
   /* Verde e vermelho: so dizem se algo esta bem ou mal, sempre com icone e texto */
-  --bom: #0aac23;
-  --critico: #dc3c3d;
-  --critico-trilho: light-dark(#f7d5d5, #4a1c1d);
+  --bom: light-dark(#1c7843, #4fcb8a);
+  --critico: light-dark(#c42d1b, #ff6f57);
+  --icone-traco: light-dark(#ffffff, #0f1214);
 
-  /* 2. Medidas e movimento */
-  --raio: 12px;
+  /* Medidas e movimento */
+  --letra-numero: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --raio: 4px;
   --movimento: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -40,11 +61,8 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+  font-family: 'Barlow', 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -59,32 +77,34 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--foco);
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 
-/* 4. Cartao: a caixa branca que envolve cada parte */
+/* 4. Cartao: a placa que envolve cada parte */
 .cartao {
   height: 100%;
-  padding: 20px;
+  padding: 20px 24px 24px;
   background: var(--superficie);
-  border: 1px solid var(--borda);
+  border: 1px solid var(--linha);
   border-radius: var(--raio);
 }
 
 .cartao__titulo {
-  font-size: 16px;
+  font-family: var(--letra-numero);
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 /* 5. Botoes */
 .botao {
   min-height: 44px;
   padding: 8px 20px;
-  background: var(--botao);
+  background: var(--destaque);
   border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--botao-texto);
+  border-radius: var(--raio);
+  color: var(--destaque-texto);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -94,7 +114,7 @@ ol {
 }
 
 .botao:hover {
-  background: var(--botao-sobre);
+  background: var(--destaque-sobre);
 }
 
 .botao--discreto {
@@ -119,7 +139,7 @@ ol {
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--icone-traco);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
