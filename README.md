@@ -6,6 +6,8 @@ um agente com Google Gemini, que investiga o alarme e escreve um rascunho de ord
 
 **O sistema avisa. Quem investiga e decide é sempre uma pessoa.**
 
+**Veja no ar:** <https://predguard.duckdns.org>
+
 ![Painel no momento da falha de 15/07/2020: Índice de Saúde em 36, com o alarme da IA às 13:30 e a falha registrada às 14:30](docs/painel.png)
 
 ## Como funciona

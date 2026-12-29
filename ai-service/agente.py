@@ -12,7 +12,7 @@ import guardrails
 
 registro = logging.getLogger("uvicorn.error")
 
-MODELO_PADRAO = "gemini-3.8-flash"
+MODELO_PADRAO = "gemini-3.5-flash-lite"
 MAXIMO_DE_RODADAS = 5
 TEMPO_LIMITE = 10000  # 10 segundos por chamada, em milissegundos
 
